@@ -53,6 +53,28 @@ public class ArrayOperations {
         return -1;
     }
 
+    // menyisipkan value di posisi index tertentu, elemen setelahnya digeser ke kanan
+    public void insert(int index, int value) {
+        if (index < 0 || index > data.length) {
+            System.out.println("Index " + index + " tidak valid");
+            return;
+        }
+        int[] baru = new int[data.length + 1];
+        System.arraycopy(data, 0, baru, 0, index); // copy bagian kiri
+        baru[index] = value;
+        System.arraycopy(data, index, baru, index + 1, data.length - index); // copy bagian kanan, geser 1
+        data = baru;
+    }
+
+    // menyisipkan value ke array terurut supaya hasilnya tetap urut
+    public void insertSorted(int value) {
+        int pos = 0;
+        while (pos < data.length && data[pos] < value) {
+            pos++;
+        }
+        insert(pos, value);
+    }
+
     // mengurutkan array (ascending), dipakai sebelum binary search
     public void sort() {
         Arrays.sort(data);
