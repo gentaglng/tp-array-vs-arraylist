@@ -1,0 +1,46 @@
+import java.util.ArrayList;
+
+// class untuk operasi dasar pada ArrayList
+// ukurannya dinamis jadi tidak perlu bikin array baru sendiri seperti di ArrayOperations
+public class ArrayListOperations {
+
+    private ArrayList<Integer> list;
+
+    public ArrayListOperations() {
+        list = new ArrayList<>();
+    }
+
+    public ArrayListOperations(int[] data) {
+        list = new ArrayList<>(data.length);
+        for (int x : data) {
+            list.add(x);
+        }
+    }
+
+    public ArrayList<Integer> getList() {
+        return list;
+    }
+
+    public int size() {
+        return list.size();
+    }
+
+    // traversal: menampilkan isi ArrayList
+    public void traversal() {
+        System.out.println(list);
+    }
+
+    // menambahkan elemen di akhir list
+    public void add(int value) {
+        list.add(value);
+    }
+
+    // menambahkan elemen di posisi tertentu
+    public void add(int index, int value) {
+        if (index < 0 || index > list.size()) {
+            System.out.println("Index " + index + " tidak valid");
+            return;
+        }
+        list.add(index, value);
+    }
+}
