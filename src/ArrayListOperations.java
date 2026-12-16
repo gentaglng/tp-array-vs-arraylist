@@ -1,4 +1,5 @@
 import java.util.ArrayList;
+import java.util.Collections;
 
 // class untuk operasi dasar pada ArrayList
 // ukurannya dinamis jadi tidak perlu bikin array baru sendiri seperti di ArrayOperations
@@ -44,6 +45,15 @@ public class ArrayListOperations {
         list.add(index, value);
     }
 
+    // menyisipkan ke list yang sudah terurut supaya tetap urut
+    public void insertSorted(int value) {
+        int pos = 0;
+        while (pos < list.size() && list.get(pos) < value) {
+            pos++;
+        }
+        list.add(pos, value);
+    }
+
     // menghapus berdasarkan nilai
     // pakai Integer.valueOf supaya angkanya tidak dianggap index
     public boolean remove(int value) {
@@ -67,5 +77,16 @@ public class ArrayListOperations {
             }
         }
         return -1;
+    }
+
+    // binary search pakai bawaan Collections, list harus sudah terurut
+    public int binarySearch(int target) {
+        int idx = Collections.binarySearch(list, target);
+        return idx >= 0 ? idx : -1;
+    }
+
+    // mengurutkan ArrayList secara ascending
+    public void sort() {
+        Collections.sort(list);
     }
 }
