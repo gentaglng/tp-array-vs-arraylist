@@ -24,6 +24,15 @@ public class ArrayOperations {
         System.out.println(Arrays.toString(data));
     }
 
+    // traversal tanpa print, dipakai di class Comparison supaya waktu print tidak ikut terhitung
+    public long traversalSum() {
+        long total = 0;
+        for (int i = 0; i < data.length; i++) {
+            total += data[i];
+        }
+        return total;
+    }
+
     // linear search: cek satu per satu dari depan, O(n)
     // return indeks kalau ketemu, -1 kalau tidak ada
     public int linearSearch(int target) {

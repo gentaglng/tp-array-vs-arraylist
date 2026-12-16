@@ -31,6 +31,15 @@ public class ArrayListOperations {
         System.out.println(list);
     }
 
+    // traversal tanpa print, untuk pengukuran waktu
+    public long traversalSum() {
+        long total = 0;
+        for (int i = 0; i < list.size(); i++) {
+            total += list.get(i); // Integer diubah jadi int dulu (unboxing)
+        }
+        return total;
+    }
+
     // menambahkan elemen di akhir list
     public void add(int value) {
         list.add(value);

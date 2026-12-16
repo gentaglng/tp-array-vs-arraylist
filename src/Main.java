@@ -59,6 +59,22 @@ public class Main {
         list.traversal();
         System.out.println();
 
+        // waktu satu kali pencarian di data kecil (seperti contoh di soal)
+        long start = System.nanoTime();
+        arr.linearSearch(cari);
+        long waktuArray = System.nanoTime() - start;
+
+        start = System.nanoTime();
+        list.linearSearch(cari);
+        long waktuList = System.nanoTime() - start;
+
+        System.out.printf("Waktu eksekusi pencarian pada Array: %.4f ms%n", waktuArray / 1000000.0);
+        System.out.printf("Waktu eksekusi pencarian pada ArrayList: %.4f ms%n", waktuList / 1000000.0);
+        System.out.println();
+
+        // perbandingan dengan data yang lebih besar
+        Comparison comparison = new Comparison();
+        comparison.run();
     }
 
     private static String hasilCari(int idx) {
