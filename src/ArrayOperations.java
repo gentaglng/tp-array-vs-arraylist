@@ -75,6 +75,28 @@ public class ArrayOperations {
         insert(pos, value);
     }
 
+    // menghapus elemen di posisi index, elemen setelahnya digeser ke kiri
+    public void deleteAt(int index) {
+        if (index < 0 || index >= data.length) {
+            System.out.println("Index " + index + " tidak valid");
+            return;
+        }
+        int[] baru = new int[data.length - 1];
+        System.arraycopy(data, 0, baru, 0, index);
+        System.arraycopy(data, index + 1, baru, index, data.length - index - 1);
+        data = baru;
+    }
+
+    // menghapus nilai tertentu, return false kalau nilainya tidak ada
+    public boolean delete(int value) {
+        int idx = linearSearch(value);
+        if (idx == -1) {
+            return false;
+        }
+        deleteAt(idx);
+        return true;
+    }
+
     // mengurutkan array (ascending), dipakai sebelum binary search
     public void sort() {
         Arrays.sort(data);
