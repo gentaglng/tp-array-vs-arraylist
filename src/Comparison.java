@@ -227,9 +227,55 @@ public class Comparison {
             System.out.println(garis);
         }
 
+        compareMemory(100000);
+
         // supaya variabel dummy tetap terpakai
         if (dummy == 42) {
             System.out.println();
         }
+    }
+
+    private long usedMemory() {
+        Runtime rt = Runtime.getRuntime();
+        for (int i = 0; i < 3; i++) {
+            System.gc();
+            try {
+                Thread.sleep(50);
+            } catch (InterruptedException e) {
+                e.printStackTrace();
+            }
+        }
+        return rt.totalMemory() - rt.freeMemory();
+    }
+
+    // perkiraan memori yang dipakai int[] dan ArrayList<Integer> untuk n elemen
+    // hasilnya tidak terlalu akurat karena GC tidak bisa dipaksa jalan, tapi cukup untuk lihat bedanya
+    public void compareMemory(int n) {
+        int[] data = generateData(n);
+
+        long before = usedMemory();
+        int[] arr = new int[n];
+        for (int i = 0; i < n; i++) {
+            arr[i] = data[i];
+        }
+        long memArray = usedMemory() - before;
+
+        before = usedMemory();
+        ArrayList<Integer> list = new ArrayList<>();
+        for (int i = 0; i < n; i++) {
+            list.add(data[i]); // int otomatis diubah jadi objek Integer (autoboxing)
+        }
+        long memList = usedMemory() - before;
+
+        System.out.println();
+        System.out.println("===== PERKIRAAN PEMAKAIAN MEMORI (" + n + " elemen) =====");
+        System.out.printf("int[]              : %,d byte (~%.2f KB)%n", memArray, memArray / 1024.0);
+        System.out.printf("ArrayList<Integer> : %,d byte (~%.2f KB)%n", memList, memList / 1024.0);
+        if (memArray > 0) {
+            System.out.printf("ArrayList kira-kira %.1f kali lebih boros memori%n", (double) memList / memArray);
+        }
+
+        // dipakai supaya arr dan list tidak dibuang GC sebelum diukur
+        dummy += arr[0] + list.get(0);
     }
 }
