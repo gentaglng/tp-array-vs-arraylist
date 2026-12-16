@@ -43,4 +43,29 @@ public class ArrayListOperations {
         }
         list.add(index, value);
     }
+
+    // menghapus berdasarkan nilai
+    // pakai Integer.valueOf supaya angkanya tidak dianggap index
+    public boolean remove(int value) {
+        return list.remove(Integer.valueOf(value));
+    }
+
+    // menghapus berdasarkan indeks
+    public void removeAt(int index) {
+        if (index < 0 || index >= list.size()) {
+            System.out.println("Index " + index + " tidak valid");
+            return;
+        }
+        list.remove(index);
+    }
+
+    // linear search manual, O(n)
+    public int linearSearch(int target) {
+        for (int i = 0; i < list.size(); i++) {
+            if (list.get(i) == target) {
+                return i;
+            }
+        }
+        return -1;
+    }
 }
