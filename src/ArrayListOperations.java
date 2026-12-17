@@ -7,10 +7,12 @@ public class ArrayListOperations {
 
     private ArrayList<Integer> list;
 
+    // constructor untuk membuat ArrayList kosong
     public ArrayListOperations() {
         list = new ArrayList<>();
     }
 
+    // constructor yang langsung mengisi ArrayList dari array int
     public ArrayListOperations(int[] data) {
         list = new ArrayList<>(data.length);
         for (int x : data) {
@@ -18,10 +20,12 @@ public class ArrayListOperations {
         }
     }
 
+    // mengembalikan ArrayList yang dipakai
     public ArrayList<Integer> getList() {
         return list;
     }
 
+    // mengembalikan jumlah elemen ArrayList
     public int size() {
         return list.size();
     }

@@ -6,15 +6,18 @@ public class ArrayOperations {
 
     private int[] data;
 
+    // constructor, data dari luar disalin ke array milik class ini
     public ArrayOperations(int[] data) {
         // di-clone supaya array asli dari luar tidak ikut berubah
         this.data = data.clone();
     }
 
+    // mengembalikan isi array saat ini
     public int[] getData() {
         return data;
     }
 
+    // mengembalikan jumlah elemen array
     public int size() {
         return data.length;
     }

@@ -36,6 +36,7 @@ public class Comparison {
         return (double) total / TRIALS;
     }
 
+    // sama seperti di atas tapi untuk ArrayList
     private double timeTraversalList(int[] sorted) {
         ArrayListOperations op = new ArrayListOperations(sorted);
         long total = 0;
@@ -60,6 +61,7 @@ public class Comparison {
         return (double) total / TRIALS;
     }
 
+    // sama seperti di atas tapi untuk ArrayList
     private double timeLinearList(int[] sorted) {
         ArrayListOperations op = new ArrayListOperations(sorted);
         int target = -1;
@@ -85,6 +87,7 @@ public class Comparison {
         return (double) total / TRIALS;
     }
 
+    // sama seperti di atas tapi untuk ArrayList
     private double timeBinaryList(int[] sorted) {
         ArrayListOperations op = new ArrayListOperations(sorted);
         long total = 0;
@@ -111,6 +114,7 @@ public class Comparison {
         return (double) total / TRIALS;
     }
 
+    // sama seperti di atas tapi untuk ArrayList
     private double timeInsertList(int[] sorted) {
         long total = 0;
         int mid = sorted.length / 2;
@@ -138,6 +142,7 @@ public class Comparison {
         return (double) total / TRIALS;
     }
 
+    // sama seperti di atas tapi untuk ArrayList
     private double timeDeleteList(int[] sorted) {
         long total = 0;
         int mid = sorted.length / 2;
@@ -164,6 +169,7 @@ public class Comparison {
         return (double) total / TRIALS;
     }
 
+    // sama seperti di atas tapi untuk ArrayList
     private double timeSortList(int[] unsorted) {
         long total = 0;
         for (int t = 0; t < TRIALS; t++) {
@@ -193,6 +199,7 @@ public class Comparison {
         };
     }
 
+    // menjalankan semua pengujian lalu menampilkan hasilnya dalam bentuk tabel
     public void run() {
         String[] namaOperasi = { "Traversal", "Linear Search", "Binary Search",
                 "Insert (tengah)", "Delete (tengah)", "Sort" };
@@ -235,6 +242,7 @@ public class Comparison {
         }
     }
 
+    // menghitung memori heap yang sedang terpakai, gc dipanggil dulu supaya hasilnya lebih stabil
     private long usedMemory() {
         Runtime rt = Runtime.getRuntime();
         for (int i = 0; i < 3; i++) {

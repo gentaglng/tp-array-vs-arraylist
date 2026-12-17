@@ -5,6 +5,7 @@
  */
 public class Main {
 
+    // method utama, menjalankan demo operasi lalu perbandingan
     public static void main(String[] args) {
         int[] data = { 10, 20, 30, 40, 50 };
 
@@ -77,6 +78,7 @@ public class Main {
         comparison.run();
     }
 
+    // mengubah hasil indeks pencarian jadi teks untuk ditampilkan
     private static String hasilCari(int idx) {
         return idx == -1 ? "Tidak ditemukan" : "Ditemukan di indeks " + idx;
     }
